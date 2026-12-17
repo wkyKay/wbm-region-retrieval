@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Give a command the published source layout in a private Linux mount namespace.
+set -euo pipefail
+
+if (( $# == 0 )); then
+    echo 'Usage: experiments/studies/legacy COMMAND [ARG ...]' >&2
+    exit 2
+fi
+if ! command -v bwrap >/dev/null; then
+    echo 'The published-layout runner requires Linux with bubblewrap (bwrap). It is available on the experiment server.' >&2
+    exit 1
+fi
+
+studies=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+root=$(cd -- "$studies/../.." && pwd -P)
+options=(--dev-bind / / --tmpfs "$root")
+
+# Re-expose the working tree in its original location, including its real output
+# directories. Recreate links as links so source and result path checks still work.
+shopt -s dotglob nullglob
+for entry in "$root"/*; do
+    if [[ -L "$entry" ]]; then
+        options+=(--symlink "$(readlink -- "$entry")" "$entry")
+    else
+        options+=(--bind "$entry" "$entry")
+    fi
+done
+for package in "$studies"/*; do
+    [[ -d "$package" && -f "$package/run.py" ]] || continue
+    old="$root/${package##*/}"
+    if [[ -e "$old" || -L "$old" ]]; then
+        echo "Legacy path is occupied: $old" >&2
+        exit 1
+    fi
+    options+=(--bind "$package" "$old")
+done
+
+# A detached launcher must use a tmux server started inside this layout.
+# Use the same socket directory when listing or attaching from a later call.
+key=$(printf '%s' "$root" | sha256sum)
+socket_parent="${XDG_RUNTIME_DIR:-/tmp}/wbm-legacy-${UID}-${key:0:12}"
+(umask 077; mkdir -p -- "$socket_parent")
+if [[ -L "$socket_parent" || ! -O "$socket_parent" || $(stat -c %a "$socket_parent") != 700 ]]; then
+    echo "Expected a private tmux directory owned by this user: $socket_parent" >&2
+    exit 1
+fi
+# Existing mounts stay writable. Reject new root-level files on the temporary
+# mount so callers never silently lose outputs there when their command exits.
+exec bwrap "${options[@]}" --remount-ro "$root" --unsetenv TMUX \
+    --setenv TMUX_TMPDIR "$socket_parent" --chdir "$root" -- "$@"

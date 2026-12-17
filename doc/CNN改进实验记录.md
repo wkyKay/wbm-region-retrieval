@@ -49,11 +49,11 @@ CNN单独评分：C = clip(cos(h_q, h_c), 0, 1)
 
 负例过滤在100轮中实际替换136,269,374／49,893,000,000个原负例槽位，约0.27312%。在两端都来自单标签晶圆的可判定图边上，标签代理precision为56.60%、recall为2.29%；这些边仅占整图7.65%，不是全图真实语义精度。独立抽样诊断显示，在冻结教师h512空间中，anchor与被替换负例的平均余弦为0.942710，anchor与补入负例为0.834807，说明过滤也改变了教师相似性所度量的负例难度，无法归因为纯粹消除假负例。
 
-因此，第一轮两个方案均未达到预设检索目标；这不证明上下文学习或假负例处理普遍无效，也不能据此断言CNN无用。仍保留正向指标：两组普通融合FullCoverage mAP@100均提高，跨组合FullCoverage Hit@10也提高；这些并未替代预设主判据。详细诊断及指标见[第16节](消融实验.md#cnn-refinement)，操作和恢复入口见[实验README](../cnn_refinement/README.md)。
+因此，第一轮两个方案均未达到预设检索目标；这不证明上下文学习或假负例处理普遍无效，也不能据此断言CNN无用。仍保留正向指标：两组普通融合FullCoverage mAP@100均提高，跨组合FullCoverage Hit@10也提高；这些并未替代预设主判据。详细诊断及指标见[第16节](消融实验.md#cnn-refinement)，操作和恢复入口见[实验README](../experiments/studies/cnn_refinement/README.md)。
 
 ## 3．第二轮：论文中的五种单独输入增强
 
-依据Kahng与Kim（2021）《Self-Supervised Representation Learning for Wafer Bin Map Defect Pattern Classification》及作者固定版本代码。原文ResNet18分类表中，裁剪在六档标注比例的四档最佳，旋转在另外两档最佳；该表含有监督微调，不能直接视为当前无标签区域检索的结论。原PDF哈希、表II数值及作者代码版本见[来源记录](../cnn_augmentation/paper_source.json)。
+依据Kahng与Kim（2021）《Self-Supervised Representation Learning for Wafer Bin Map Defect Pattern Classification》及作者固定版本代码。原文ResNet18分类表中，裁剪在六档标注比例的四档最佳，旋转在另外两档最佳；该表含有监督微调，不能直接视为当前无标签区域检索的结论。原PDF哈希、表II数值及作者代码版本见[来源记录](../experiments/studies/cnn_augmentation/paper_source.json)。
 
 五种操作分别替换原第二视图的直角旋转，互不叠加，也不叠加第一轮两种改进。第一视图和检索仍用完整原窗口，所有操作均适配到已有96×96三通道缓存。
 
@@ -67,7 +67,7 @@ CNN单独评分：C = clip(cos(h_q, h_c), 0, 1)
 
 没有依据目标保留率重抽、拒绝或恢复视图。每模型100轮累计生成9,978,600个第二视图，只有Cutout出现空目标，比例为0.7893%。任意角旋转的目标源像素平均保留率为91.3934%，仍取得最好的预设检索表现，说明不能用保留率单独解释成败。这里的源像素来自96×96缓存，不是原始die计数；该流程是作者增强操作的区域检索适配，不是原文分类结果复现。
 
-结论：任意角旋转改善CNN单独评分与固定融合的主要检索目标；裁剪只改善部分前排指标，平移的CNN收益未转化为融合P@10收益，Cutout和噪声作为单独替换方案在当前设置下退步。具体参数及实现边界见[实验README](../cnn_augmentation/README.md)，完整结果见[第17节](消融实验.md#cnn-augmentation)。
+结论：任意角旋转改善CNN单独评分与固定融合的主要检索目标；裁剪只改善部分前排指标，平移的CNN收益未转化为融合P@10收益，Cutout和噪声作为单独替换方案在当前设置下退步。具体参数及实现边界见[实验README](../experiments/studies/cnn_augmentation/README.md)，完整结果见[第17节](消融实验.md#cnn-augmentation)。
 
 ## 4．前两轮test结果汇总
 
@@ -215,6 +215,6 @@ Hit原始比例、整数命中query数及来源哈希见根外的[补充CSV](../
 
 本地已下载的两份写作子集逐文件SHA-256核验通过。权重、特征／评分数组及排名大文件仍在服务器；本地子集不等于完整科学归档，GitHub代码同步也不等于大产物备份。原676文件论文材料包保持不变。
 
-第三轮的[本地／服务器同名结果目录](../results/20261124T093446+0800__cnn_rotation_fusion/)与[实验入口](../cnn_rotation_fusion/README.md)保留全部来源身份；根manifest于2026-11-24 09:34:46启动，09:40:26冻结选择，10:10:25完成科学封存。其[244文件／37,506,348字节写作子集](../results/20261124T093446+0800__cnn_rotation_fusion__local_download.json)、[独立复核](../results/20261124T093446+0800__cnn_rotation_fusion__independent_review.json)及[16项登记核验](../results/20261124T093446+0800__cnn_rotation_fusion__catalog_verification.json)均通过；科学源码为`07d9dc2`，完整排名及数值数组仍在服务器。第5节补充Hit表另存于科学根外，不改原完成标记，也不计入原244文件下载清单。
+第三轮的[本地／服务器同名结果目录](../results/20261124T093446+0800__cnn_rotation_fusion/)与[实验入口](../experiments/studies/cnn_rotation_fusion/README.md)保留全部来源身份；根manifest于2026-11-24 09:34:46启动，09:40:26冻结选择，10:10:25完成科学封存。其[244文件／37,506,348字节写作子集](../results/20261124T093446+0800__cnn_rotation_fusion__local_download.json)、[独立复核](../results/20261124T093446+0800__cnn_rotation_fusion__independent_review.json)及[16项登记核验](../results/20261124T093446+0800__cnn_rotation_fusion__catalog_verification.json)均通过；科学源码为`07d9dc2`，完整排名及数值数组仍在服务器。第5节补充Hit表另存于科学根外，不改原完成标记，也不计入原244文件下载清单。
 
 截至记录日，G6、G7与G8的实验证据已完成；G7的旋转编码器与G8的新权重已获用户指定为当前主方法。2026-11-24中英文Methods及关联训练／选参说明已更新并完成编译、视觉检查（论文`2017c16`）；**G6／G7增强比较及G8新主结果的实验表图仍未入稿**。旧C1–C5消融、D解释／遮蔽以及F分组图表仍属于原CNN＋旧权重，须以新模型及新权重补齐或重新整理核验。剩余工作统一见证据总表，E1／E2效率实验仍免去；此次修订未新增训练、评分或登记。
