@@ -138,7 +138,7 @@ S(α, β) = (1−β) × [αC + (1−α)T] + βA
 新权重 θ*：0.34C + 0.51T + 0.15A
 ```
 
-旋转CNN在valid上的P@10由原权重的53.06%（2,653／5,000次命中）变为53.48%（2,674／5,000次命中）。C:T内部比例仍为4:6，主要调整是面积权重从25%降至15%；这不是增大CNN相对结构分支的占比。选择依据见[selection.json](../results/20261124T093446+0800__cnn_rotation_fusion/selection.json)与[12组valid表](../results/20261124T093446+0800__cnn_rotation_fusion/report/valid_selection.csv)。test及WBBS成绩不参与权重选择。
+旋转CNN在valid上的P@10由原权重的53.06%（2,653／5,000次命中）变为53.48%（2,674／5,000次命中）。C:T内部比例仍为4:6，主要调整是面积权重从25%降至15%；这不是增大CNN相对结构分支的占比。选择依据见[selection.json](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/selection.json)与[12组valid表](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/report/valid_selection.csv)。test及WBBS成绩不参与权重选择。
 
 **四角色与WBBS对照。** 原／旋转CNN分别配θ₀和θ*，用于区分更换编码器与调整权重的效果；原CNN的θ*是同权重控制，不是为原CNN重新选出的最优配方。已有相同模型、权重及协议的结果沿用原key，WBBS引用正式历史来源，不重复登记。
 
@@ -152,7 +152,7 @@ S(α, β) = (1−β) × [αC + (1−α)T] + βA
 | 旋转CNN＋新权重θ* | 60.4723 | 12.6726 | 88.2916 | 76.2049 | 37.5135 | 2.5609 |
 | WBBS（整图） | 58.1289 | 13.2996 | 87.8320 | 74.8829 | 35.0660 | 2.7083 |
 
-来源为[五角色同表CSV](../results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_wbbs.csv)；另保留[普通test分表](../results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_test.csv)和[跨组合分表](../results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_cross_test.csv)。
+来源为[五角色同表CSV](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_wbbs.csv)；另保留[普通test分表](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_test.csv)和[跨组合分表](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/report/comparison_cross_test.csv)。
 
 **仅调整权重的配对差值。** 下表均为“旋转CNN＋θ*减旋转CNN＋θ₀”；模型及图库固定，按完整标签组合分层配对重采样2,000次，seed=2026。
 
@@ -165,7 +165,7 @@ S(α, β) = (1−β) × [αC + (1−α)T] + βA
 | 跨组合 FullCoverage P@10 | 7199 | +0.7709 | [+0.5709, +0.9627] |
 | 跨组合 FullCoverage mAP@100 | 6200 | +0.1500 | [+0.1375, +0.1621] |
 
-新权重的普通exact P@10与mAP@100差值区间均在零以下；普通coverage nDCG@10虽有正差，区间跨零。跨组合三项则均提高，区间均在零以上。因此valid上的配权优势没有延续到普通test的精确检索，改进主要体现为跨组合覆盖收益。完整24项query均值／类别宏平均区间及与WBBS的比较见[配对CSV](../results/20261124T093446+0800__cnn_rotation_fusion/report/paired_test_comparisons.csv)。
+新权重的普通exact P@10与mAP@100差值区间均在零以下；普通coverage nDCG@10虽有正差，区间跨零。跨组合三项则均提高，区间均在零以上。因此valid上的配权优势没有延续到普通test的精确检索，改进主要体现为跨组合覆盖收益。完整24项query均值／类别宏平均区间及与WBBS的比较见[配对CSV](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/report/paired_test_comparisons.csv)。
 
 **补充Hit指标。** Hit@K表示前K名中至少有一个完整标签组合相同的候选，普通exact P@10则衡量前10名中相关候选所占比例。下表同样使用全部7,199个test query，单位为%。K=3由已封存的Top-500排名读取前3名补算；K=1、5、10逐query复算与原报告一致，不重新评分，也未改原报告的默认K列表。
 
@@ -177,7 +177,7 @@ S(α, β) = (1−β) × [αC + (1−α)T] + βA
 | 旋转CNN＋新权重θ* | 70.1347 | 88.9151 | 93.6936 | 97.1663 |
 | WBBS（整图） | 67.1482 | 88.6095 | 93.5269 | 96.9440 |
 
-Hit原始比例、整数命中query数及来源哈希见根外的[补充CSV](../results/20261124T093446+0800__cnn_rotation_fusion__hit_summary.csv)与[核验摘要](../results/20261124T093446+0800__cnn_rotation_fusion__hit_summary.json)。旋转CNN配新权重的Hit@10为97.1663%，高于原权重的96.7912%，但P@10由60.8946%降为60.4723%：更多query至少找到一张正确结果，前10名的整体准确率却下降。新权重下旋转CNN的Hit@3只比原CNN多命中1个query，不能把这一微小点差当作稳定优势。
+Hit原始比例、整数命中query数及来源哈希见根外的[补充CSV](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion__hit_summary.csv)与[核验摘要](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion__hit_summary.json)。旋转CNN配新权重的Hit@10为97.1663%，高于原权重的96.7912%，但P@10由60.8946%降为60.4723%：更多query至少找到一张正确结果，前10名的整体准确率却下降。新权重下旋转CNN的Hit@3只比原CNN多命中1个query，不能把这一微小点差当作稳定优势。
 
 **结论与边界。** 保持原权重时，旋转CNN已使融合P@10提高1.1127个百分点；本轮新权重未在此基础上继续提高普通exact P@10或mAP@100，因而不支持把它表述为精确检索的进一步改善。它在本轮三个跨组合指标上有收益，但WBBS的普通exact mAP@100和跨组合FullCoverage mAP@100仍高于四个区域方案。旧CNN改为同一新权重也呈现类似取舍，不能把配权的全部变化归因于CNN改进，更不能把同时换模型和权重的合计差值当作单因素增强效果。
 
@@ -187,17 +187,17 @@ Hit原始比例、整数命中query数及来源哈希见根外的[补充CSV](../
 
 | 资料 | 第一轮：上下文／负例 | 第二轮：五种增强 |
 |---|---|---|
-| 本地结果目录 | [cnn_refinement结果](../results/20261123T105220+0800__cnn_refinement/) | [cnn_augmentation结果](../results/20261123T211208+0800__cnn_augmentation/) |
-| 完整指标 | [all_metrics.csv](../results/20261123T105220+0800__cnn_refinement/report/all_metrics.csv) | [all_metrics.csv](../results/20261123T211208+0800__cnn_augmentation/report/all_metrics.csv) |
-| 配对区间 | [差值CSV](../results/20261123T105220+0800__cnn_refinement/report/paired_retrieval_differences.csv) | [差值CSV](../results/20261123T211208+0800__cnn_augmentation/report/paired_retrieval_differences.csv) |
-| test对比图 | [PDF](../results/20261123T105220+0800__cnn_refinement/report/figures/retrieval_test.pdf) | [PDF](../results/20261123T211208+0800__cnn_augmentation/report/figures/retrieval_test.pdf) |
-| 干预解释图 | [上下文敏感性](../results/20261123T105220+0800__cnn_refinement/report/figures/context_common_mixed.png) | [8例增强输入](../results/20261123T211208+0800__cnn_augmentation/augmentation_audit/examples.png)、[100轮曝光](../results/20261123T211208+0800__cnn_augmentation/report/figures/augmentation_exposure.png) |
-| 训练曲线 | [NCE曲线](../results/20261123T105220+0800__cnn_refinement/report/figures/training_nce.png) | [NCE曲线](../results/20261123T211208+0800__cnn_augmentation/report/figures/training_nce.png) |
-| 论文展示建议 | [paper_display.json](../results/20261123T105220+0800__cnn_refinement/report/paper_display.json) | [paper_display.json](../results/20261123T211208+0800__cnn_augmentation/report/paper_display.json) |
-| 科学完成依据 | [completed.json](../results/20261123T105220+0800__cnn_refinement/completed.json) | [completed.json](../results/20261123T211208+0800__cnn_augmentation/completed.json) |
-| 冻结计划与运行身份 | [计划](../results/20261123T105220+0800__cnn_refinement/frozen_plan.json)、[manifest](../results/20261123T105220+0800__cnn_refinement/run_manifest.json) | [计划](../results/20261123T211208+0800__cnn_augmentation/frozen_plan.json)、[manifest](../results/20261123T211208+0800__cnn_augmentation/run_manifest.json) |
-| 下载范围回执 | [414文件／174,460,104字节](../results/20261123T105220+0800__cnn_refinement__local_download.json) | [631文件／204,478,518字节](../results/20261123T211208+0800__cnn_augmentation__local_download.json) |
-| 登记核验 | [20项新增](../results/20261123T105220+0800__cnn_refinement__catalog_verification.json) | [40项新增](../results/20261123T211208+0800__cnn_augmentation__catalog_verification.json) |
+| 本地结果目录 | [cnn_refinement结果](../artifacts/results/20261123T105220+0800__cnn_refinement/) | [cnn_augmentation结果](../artifacts/results/20261123T211208+0800__cnn_augmentation/) |
+| 完整指标 | [all_metrics.csv](../artifacts/results/20261123T105220+0800__cnn_refinement/report/all_metrics.csv) | [all_metrics.csv](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/all_metrics.csv) |
+| 配对区间 | [差值CSV](../artifacts/results/20261123T105220+0800__cnn_refinement/report/paired_retrieval_differences.csv) | [差值CSV](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/paired_retrieval_differences.csv) |
+| test对比图 | [PDF](../artifacts/results/20261123T105220+0800__cnn_refinement/report/figures/retrieval_test.pdf) | [PDF](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/figures/retrieval_test.pdf) |
+| 干预解释图 | [上下文敏感性](../artifacts/results/20261123T105220+0800__cnn_refinement/report/figures/context_common_mixed.png) | [8例增强输入](../artifacts/results/20261123T211208+0800__cnn_augmentation/augmentation_audit/examples.png)、[100轮曝光](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/figures/augmentation_exposure.png) |
+| 训练曲线 | [NCE曲线](../artifacts/results/20261123T105220+0800__cnn_refinement/report/figures/training_nce.png) | [NCE曲线](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/figures/training_nce.png) |
+| 论文展示建议 | [paper_display.json](../artifacts/results/20261123T105220+0800__cnn_refinement/report/paper_display.json) | [paper_display.json](../artifacts/results/20261123T211208+0800__cnn_augmentation/report/paper_display.json) |
+| 科学完成依据 | [completed.json](../artifacts/results/20261123T105220+0800__cnn_refinement/completed.json) | [completed.json](../artifacts/results/20261123T211208+0800__cnn_augmentation/completed.json) |
+| 冻结计划与运行身份 | [计划](../artifacts/results/20261123T105220+0800__cnn_refinement/frozen_plan.json)、[manifest](../artifacts/results/20261123T105220+0800__cnn_refinement/run_manifest.json) | [计划](../artifacts/results/20261123T211208+0800__cnn_augmentation/frozen_plan.json)、[manifest](../artifacts/results/20261123T211208+0800__cnn_augmentation/run_manifest.json) |
+| 下载范围回执 | [414文件／174,460,104字节](../artifacts/results/20261123T105220+0800__cnn_refinement__local_download.json) | [631文件／204,478,518字节](../artifacts/results/20261123T211208+0800__cnn_augmentation__local_download.json) |
+| 登记核验 | [20项新增](../artifacts/results/20261123T105220+0800__cnn_refinement__catalog_verification.json) | [40项新增](../artifacts/results/20261123T211208+0800__cnn_augmentation__catalog_verification.json) |
 
 前两轮正文候选为普通／跨组合结果表、配对差值图；第一轮还应结合上下文敏感性、近邻退化和负例实际干预强度解释负结果。增强示例、曝光、训练曲线、valid图与完整分组可放补充材料。不同增强的训练loss任务不同，不能按loss大小给检索质量排名。前两轮各四组报告图均有PNG／PDF／SVG，最终入稿尺寸仍须结合论文版式检查。第三轮没有新增图，展示候选为第5节同表对照及两套协议的必要配对区间。
 
@@ -215,6 +215,6 @@ Hit原始比例、整数命中query数及来源哈希见根外的[补充CSV](../
 
 本地已下载的两份写作子集逐文件SHA-256核验通过。权重、特征／评分数组及排名大文件仍在服务器；本地子集不等于完整科学归档，GitHub代码同步也不等于大产物备份。原676文件论文材料包保持不变。
 
-第三轮的[本地／服务器同名结果目录](../results/20261124T093446+0800__cnn_rotation_fusion/)与[实验入口](../experiments/studies/cnn_rotation_fusion/README.md)保留全部来源身份；根manifest于2026-11-24 09:34:46启动，09:40:26冻结选择，10:10:25完成科学封存。其[244文件／37,506,348字节写作子集](../results/20261124T093446+0800__cnn_rotation_fusion__local_download.json)、[独立复核](../results/20261124T093446+0800__cnn_rotation_fusion__independent_review.json)及[16项登记核验](../results/20261124T093446+0800__cnn_rotation_fusion__catalog_verification.json)均通过；科学源码为`07d9dc2`，完整排名及数值数组仍在服务器。第5节补充Hit表另存于科学根外，不改原完成标记，也不计入原244文件下载清单。
+第三轮的[本地／服务器同名结果目录](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion/)与[实验入口](../experiments/studies/cnn_rotation_fusion/README.md)保留全部来源身份；根manifest于2026-11-24 09:34:46启动，09:40:26冻结选择，10:10:25完成科学封存。其[244文件／37,506,348字节写作子集](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion__local_download.json)、[独立复核](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion__independent_review.json)及[16项登记核验](../artifacts/results/20261124T093446+0800__cnn_rotation_fusion__catalog_verification.json)均通过；科学源码为`07d9dc2`，完整排名及数值数组仍在服务器。第5节补充Hit表另存于科学根外，不改原完成标记，也不计入原244文件下载清单。
 
 截至记录日，G6、G7与G8的实验证据已完成；G7的旋转编码器与G8的新权重已获用户指定为当前主方法。2026-11-24中英文Methods及关联训练／选参说明已更新并完成编译、视觉检查（论文`2017c16`）；**G6／G7增强比较及G8新主结果的实验表图仍未入稿**。旧C1–C5消融、D解释／遮蔽以及F分组图表仍属于原CNN＋旧权重，须以新模型及新权重补齐或重新整理核验。剩余工作统一见证据总表，E1／E2效率实验仍免去；此次修订未新增训练、评分或登记。

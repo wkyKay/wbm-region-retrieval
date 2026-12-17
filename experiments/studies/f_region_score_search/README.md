@@ -104,4 +104,4 @@ WBBS取自[正式登记表](../../../results_catalog/metrics.csv)的 `wbbs_valid
 
 乘法基线250,000行排名与上轮胜者逐字节相同。根完成标记绑定191个文件，SHA-256为 `9dc72a6ec7cc4860a2848c7eda24b028563c352e9f416a0fef5b69fe653db464`；54,961个历史文件的保护检查为unchanged（全量size/mtime、1MiB以下文件附加SHA-256，实际来源另作完整哈希绑定）。结果依据为该目录的 `comparison_valid.csv`、`selection.json`、各项 `verification.json`、`formula_audit_valid.json`、`baseline_replay.json`、`source_protection_after.json` 与根 `completed.json`。
 
-[独立审计记录](../../../artificial/f_region_score_analysis_20261120T141744+0800/audit.json)另核对完整结果绑定、选择、门控同排名来源及WBBS valid身份。新增15项valid已登记，原348项记录深度比较保持不变；服务器官方collect/check通过，共363项结果、7个生成文件通过校验。本轮未新增test登记。
+[独立审计记录](../../../artifacts/artificial/f_region_score_analysis_20261120T141744+0800/audit.json)另核对完整结果绑定、选择、门控同排名来源及WBBS valid身份。新增15项valid已登记，原348项记录深度比较保持不变；服务器官方collect/check通过，共363项结果、7个生成文件通过校验。本轮未新增test登记。

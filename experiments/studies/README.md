@@ -56,4 +56,4 @@ experiments/studies/legacy python b1_ablation/run.py --help
 
 服务器使用 Linux 的 bubblewrap，在命令运行期间向该进程提供原项目布局。已发表运行对源码绝对路径和字节哈希的校验仍使用当时的路径。源码、已有输出目录和日志使用服务器上的同一份文件；新运行按对应实验的原规则写入已有输出目录。日常阅读、编辑和 Git 操作在正常项目目录中进行。
 
-B1 的历史运行保存在项目根下的 `artificial/b1_ablation_…/` 和 `artificial/b1_structure_all_…/`。主方法模型与其他已整理产物的路径见服务器 `artifacts/目录说明.md`。早期 A–G、手工方法及监督实验仍可从[实验总览](../README.md)查找。
+在服务器普通终端里，B1 的历史运行保存在 `artifacts/artificial/b1_ablation_…/` 和 `artifacts/artificial/b1_structure_all_…/`，旋转 CNN 模型和主方法成绩从 `artifacts/results/` 查找。在兼容终端里仍使用论文当时的 `artificial/`、`results/` 和 `artifacts/` 路径。重新采集成绩、执行依赖旧结果路径的脚本时也使用该入口。完整映射见服务器 `artifacts/目录说明.md`。早期 A–G、手工方法及监督实验仍可从[实验总览](../README.md)查找。

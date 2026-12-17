@@ -65,7 +65,7 @@ tau_i == 1: E_ij = 0
 
 正式输出根为 `artificial/f_region_evidence_20261120T213736+0800/`。根 manifest 记录实际开始于 **2026-11-20 21:38:15（+08:00）**；目录名中的21:37:36不是实际开始时间。十二项 valid 已全部完成并核验，于 **21:44:51（+08:00）**冻结选择。全轮于22:22:18（+08:00）完成并通过根封存，实际用时44分03秒；下表只列valid，test及独立分析见下一节。
 
-下表由十二份原始报告及[valid索引](../../../artificial/f_region_evidence_20261120T213736+0800/evaluation_index_valid.json)程序化摘录，按[冻结选择](../../../artificial/f_region_evidence_20261120T213736+0800/selection.json)的原顺序展示。三个指标均为总体百分数；`E75/E90/E95` 分别表示前述背景分位数净证据，`S` 表示原始区域对分数。选择只依据 exact P@10 的整数命中数，其余指标用于报告。
+下表由十二份原始报告及[valid索引](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/evaluation_index_valid.json)程序化摘录，按[冻结选择](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/selection.json)的原顺序展示。三个指标均为总体百分数；`E75/E90/E95` 分别表示前述背景分位数净证据，`S` 表示原始区域对分数。选择只依据 exact P@10 的整数命中数，其余指标用于报告。
 
 | valid名次 | 区域与净分数（实验ID） | 冻结角色 | Top-10命中数／5,000 | exact P@10 | exact mAP@100 | Coverage-nDCG@10 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -84,7 +84,7 @@ tau_i == 1: E_ij = 0
 
 全局主选仍为原基线 `base4_none`（2,613／5,000，52.26%）。三个非基线族按事先规则分别冻结 `base4_q75`、`top8_none`、`top8_q75`；它们进入 test 是预设的族内验证，不表示它们在 valid 超过原基线，也不能在 test 后把其中最高者改为主选。十二项中原基线的上述三个展示指标均最高；这限定了本轮冻结配方与网格的有效性，尚不能推断所有区域补全或校准方式都不可行。
 
-valid 基线对原来源的全部500个query、250,000行Top-500顺序与分数逐项重放，误差为0，见[历史重放](../../../artificial/f_region_evidence_20261120T213736+0800/baseline_replay_valid.json)。各方案原Top-4特征／描述符字节保持一致，见[原区域保护审计](../../../artificial/f_region_evidence_20261120T213736+0800/preserved_regions_valid.json)。[区域公式与贪心审计](../../../artificial/f_region_evidence_20261120T213736+0800/formula_audit_valid.json)每项覆盖37类代表各20个候选，共740对，十二项合计8,880个方案配对；最大原始分量误差1.1102×10⁻¹⁵，聚合误差4.4409×10⁻¹⁶。[背景校准审计](../../../artificial/f_region_evidence_20261120T213736+0800/calibration_audit_valid.json)对每种区域方案的37个代表区域逐一核对全部4,096个训练参考及线性分位数，最大阈值误差3.3307×10⁻¹⁶。以上均是 valid 证据，不扩大称为已完成 test 或全量独立区域公式复算。
+valid 基线对原来源的全部500个query、250,000行Top-500顺序与分数逐项重放，误差为0，见[历史重放](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/baseline_replay_valid.json)。各方案原Top-4特征／描述符字节保持一致，见[原区域保护审计](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/preserved_regions_valid.json)。[区域公式与贪心审计](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/formula_audit_valid.json)每项覆盖37类代表各20个候选，共740对，十二项合计8,880个方案配对；最大原始分量误差1.1102×10⁻¹⁵，聚合误差4.4409×10⁻¹⁶。[背景校准审计](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/calibration_audit_valid.json)对每种区域方案的37个代表区域逐一核对全部4,096个训练参考及线性分位数，最大阈值误差3.3307×10⁻¹⁶。以上均是 valid 证据，不扩大称为已完成 test 或全量独立区域公式复算。
 
 ## test 结果与独立分析
 
@@ -112,11 +112,11 @@ valid 基线对原来源的全部500个query、250,000行Top-500顺序与分数�
 
 组合族相对原基线的cross nDCG／FullCoverage P@10提高1.3572／2.4239个百分点，95%条件配对区间分别[1.1467,1.5581]／[2.1169,2.7226]；ordinary exact P@10则低3.8519个百分点，区间[−4.1909,−3.5102]。相对WBBS，组合族cross nDCG／P@10高1.8253／3.7561个百分点，但FullCoverage mAP@100低0.1585个百分点，区间[−0.2174,−0.0995]。该收益适用于缺少同组合候选时的前排覆盖，不能扩大为完整组合精确检索或较深排名均受益。
 
-独立分析按原query_id配对、37种完整组合分层，2,000次bootstrap，seed2026；区间只反映固定模型／gallery条件下的query重采样，不校正多重比较、valid选择或既往test探索，不代表跨seed稳定性。全部区间见[paired_bootstrap.csv](../../../artificial/f_region_evidence_analysis_20261120T222259+0800/paired_bootstrap.csv)。
+独立分析按原query_id配对、37种完整组合分层，2,000次bootstrap，seed2026；区间只反映固定模型／gallery条件下的query重采样，不校正多重比较、valid选择或既往test探索，不代表跨seed稳定性。全部区间见[paired_bootstrap.csv](../../../artifacts/artificial/f_region_evidence_analysis_20261120T222259+0800/paired_bootstrap.csv)。
 
 **区域审计。** valid累计缺陷像素保留率为base4 66.2307%、top8 71.6805%、residual8 94.6182%；test分别为66.2091%、71.6878%、94.6032%。原Top-4 h512／描述符逐字节保持一致，重算差异0。residual8未获valid族内选中，因此只有test缓存审计，没有test检索成绩。更多像素不等于更完整的缺陷语义；top8新增区域平均占聚合权重25.8669%，占已保留像素9.9749%，前者为匹配前`Σ新增sqrt(area)/Σ全部sqrt(area)`，后者为`Σ新增area/Σ全部已保留area`，两者都是逐query比例均值，均不是实际得分贡献。原始mask、归组成员、背景阈值与贡献均可追溯；37类×rank1/10/100的解释样例不作为全query匹配统计或因果证明。
 
-**完成范围。** 十二项valid及六项test评价全部核验；ordinary与cross每项分别检查51,818,402／50,395,860个缓存候选分数，保存分数误差0，最大指标误差分别2.1094×10⁻¹⁵／4.4409×10⁻¹⁶。区域公式与校准是独立抽查，不是第二遍全量区域评分。429／583个阶段来源文件分别绑定SHA；56,063个历史文件保护不变。根封存在服务器完整核验，本地同步轻量报告，大排名和缓存保留服务器。本轮新增18项（12项valid、3项普通test、3项跨组合test），登记共440项，原422项记录及既有来源条目逐项深度不变；官方collect/check、快照与大型派生表两套归档pack/verify均通过。[登记审计](../../../artificial/f_region_evidence_20261120T213736+0800/registration_audit.json)保存新增身份与核验凭据。来源见[根完成标记](../../../artificial/f_region_evidence_20261120T213736+0800/completed.json)、[普通test索引](../../../artificial/f_region_evidence_20261120T213736+0800/evaluation_index_test.json)、[跨组合索引](../../../artificial/f_region_evidence_20261120T213736+0800/evaluation_index_cross_test.json)及[独立分析manifest](../../../artificial/f_region_evidence_analysis_20261120T222259+0800/analysis_manifest.json)。
+**完成范围。** 十二项valid及六项test评价全部核验；ordinary与cross每项分别检查51,818,402／50,395,860个缓存候选分数，保存分数误差0，最大指标误差分别2.1094×10⁻¹⁵／4.4409×10⁻¹⁶。区域公式与校准是独立抽查，不是第二遍全量区域评分。429／583个阶段来源文件分别绑定SHA；56,063个历史文件保护不变。根封存在服务器完整核验，本地同步轻量报告，大排名和缓存保留服务器。本轮新增18项（12项valid、3项普通test、3项跨组合test），登记共440项，原422项记录及既有来源条目逐项深度不变；官方collect/check、快照与大型派生表两套归档pack/verify均通过。[登记审计](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/registration_audit.json)保存新增身份与核验凭据。来源见[根完成标记](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/completed.json)、[普通test索引](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/evaluation_index_test.json)、[跨组合索引](../../../artifacts/artificial/f_region_evidence_20261120T213736+0800/evaluation_index_cross_test.json)及[独立分析manifest](../../../artifacts/artificial/f_region_evidence_analysis_20261120T222259+0800/analysis_manifest.json)。
 
 ## 运行入口
 

@@ -74,4 +74,4 @@ exact与coverage使用同一排名，K＝1/5/10/20/50/100/500；报告总体、�
 
 根完成标记绑定22个文件，SHA-256为 `b61320e072bae4500c8b83b8d15df2f1c2dd238b6ca181790d79d23539656182`。55,166个历史文件的保护检查为unchanged：全量检查size/mtime，1MiB以下文件附加SHA-256，实际来源另作完整哈希绑定。原始依据为本轮目录的 `comparison_test.csv`、`frozen_selection.json`、`test/mixed_a0p5_e1p0/verification.json`、`formula_audit_test.json`、`source_protection_after.json` 与根 `completed.json`。
 
-[独立审计记录](../../../artificial/f_region_score_test_analysis_20261120T150806+0800/audit.json)复核来源、冻结选择、全部3,599,500行排名的Top-10命中／AP@100／Coverage-nDCG@10、对照身份及配对统计。新增1项test已登记，原363项记录深度比较保持不变；服务器官方collect/check通过，共364项结果、7个生成文件通过校验。
+[独立审计记录](../../../artifacts/artificial/f_region_score_test_analysis_20261120T150806+0800/audit.json)复核来源、冻结选择、全部3,599,500行排名的Top-10命中／AP@100／Coverage-nDCG@10、对照身份及配对统计。新增1项test已登记，原363项记录深度比较保持不变；服务器官方collect/check通过，共364项结果、7个生成文件通过校验。

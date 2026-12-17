@@ -2,7 +2,7 @@
 
 本文件适用于 `wbm-region-retrieval/` 全部目录。修改前检查 Git 状态、相关目录更具体的 `AGENTS.md` 和当前代码，保留已有改动。用户仅询问或要求方案时，不擅自修改代码、启动训练或正式评价。
 
-25 个独立实验包的实体源码统一在 `experiments/studies/<包名>/`，入口与各包用途见[独立检索实验代码](experiments/studies/README.md)。历史记录、源码签名和包内示例命令沿用旧包名；在服务器项目根目录通过 `experiments/studies/legacy 命令 参数…` 复核或执行。B1 的运行结果仍在 `artificial/`。
+25 个独立实验包的实体源码统一在 `experiments/studies/<包名>/`，入口与各包用途见[独立检索实验代码](experiments/studies/README.md)。历史记录、源码签名和包内示例命令沿用旧包名；在服务器项目根目录通过 `experiments/studies/legacy 命令 参数…` 复核或执行。服务器上的实验产物已整体收进 `artifacts/`。普通终端中查阅 B1 请用 `artifacts/artificial/`，旧模型请用 `artifacts/artifacts/`；历史命令和清单中的旧路径通过兼容入口读取。
 
 ## 主方法与查阅入口
 

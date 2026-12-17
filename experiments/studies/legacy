@@ -15,16 +15,41 @@ studies=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 root=$(cd -- "$studies/../.." && pwd -P)
 options=(--dev-bind / / --tmpfs "$root")
 
-# Re-expose the working tree in its original location, including its real output
-# directories. Recreate links as links so source and result path checks still work.
-shopt -s dotglob nullglob
-for entry in "$root"/*; do
-    if [[ -L "$entry" ]]; then
-        options+=(--symlink "$(readlink -- "$entry")" "$entry")
+# Recreate links as links: historical manifests distinguish aliases and real paths.
+expose() {
+    if [[ -L "$1" ]]; then
+        options+=(--symlink "$(readlink -- "$1")" "$2")
     else
-        options+=(--bind "$entry" "$entry")
+        options+=(--bind "$1" "$2")
+    fi
+}
+
+shopt -s dotglob nullglob
+store="$root/artifacts"
+wrapped=false
+if [[ ! -d "$root/results" && -d "$store/artifacts" && -d "$store/artificial" && -d "$store/results" ]]; then
+    wrapped=true
+fi
+for entry in "$root"/*; do
+    if [[ "$wrapped" == true && "$entry" == "$store" ]]; then
+        expose "$store/artifacts" "$entry"
+    else
+        expose "$entry" "$entry"
     fi
 done
+if [[ "$wrapped" == true ]]; then
+    for name in artificial results result result1124 archives; do
+        if [[ -e "$store/$name" && ! -e "$root/$name" && ! -L "$root/$name" ]]; then
+            expose "$store/$name" "$root/$name"
+        fi
+    done
+    for log in "$store"/logs/*.launch.log; do
+        name=${log##*/}
+        if [[ ! -e "$root/$name" && ! -L "$root/$name" ]]; then
+            options+=(--symlink "artifacts/logs/$name" "$root/$name")
+        fi
+    done
+fi
 for package in "$studies"/*; do
     [[ -d "$package" && -f "$package/run.py" ]] || continue
     old="$root/${package##*/}"

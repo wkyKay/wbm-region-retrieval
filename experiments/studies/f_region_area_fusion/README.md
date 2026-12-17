@@ -101,7 +101,7 @@ python -m f_region_area_fusion.register --run-root artificial/实际运行目录
 
 valid主选为`add_a0p4_b0p25`，展开后为**S＝0.30C＋0.45T＋0.25A**。Top-10命中2613/5000，exact P@10＝**52.26%**；相对原等权面积乘法基线的2585/5000、51.70%，增加28次命中，即**+0.56个百分点**。同协议WBBS为2615/5000、52.30%，本轮主选仍低2次命中、0.04个百分点，不能表述为超过WBBS。
 
-以下按冻结的valid顺序排列，均为总体指标；三个指标列的单位为%。完整29项见[原始valid汇总CSV](../../../artificial/f_region_area_fusion_valid_20261120T155825+0800/comparison_valid.csv)，选择身份见[selection.json](../../../artificial/f_region_area_fusion_valid_20261120T155825+0800/selection.json)。
+以下按冻结的valid顺序排列，均为总体指标；三个指标列的单位为%。完整29项见[原始valid汇总CSV](../../../artifacts/artificial/f_region_area_fusion_valid_20261120T155825+0800/comparison_valid.csv)，选择身份见[selection.json](../../../artifacts/artificial/f_region_area_fusion_valid_20261120T155825+0800/selection.json)。
 
 | valid排名 | 配置 | Top-10命中／5000 | exact P@10 | exact mAP@100 | Coverage-nDCG@10 |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -120,7 +120,7 @@ valid主选为`add_a0p4_b0p25`，展开后为**S＝0.30C＋0.45T＋0.25A**。Top
 
 `equal3`为2536/5000、50.72%，排名第13；`entropy`为2528/5000、50.56%，排名第16，两者均未入选本轮test。文献启发的区域熵权在当前固定分数尺度下未改善基线；这个结果不能推广为熵权在其他表示或尺度下无效。
 
-[独立valid审计](../../../artificial/f_region_area_analysis_20261120T160516+0800/valid_audit.json)逐项核对29组保存排名、原始标签Top-10命中、AP@100、Coverage-nDCG@10及各分组，合计48,669个指标值，最大绝对误差4.44×10⁻¹⁶。正式流水线另完成全候选评分重放与全部K／双指标核验；独立区域公式／贪心抽查共21,460次，最大误差7.77×10⁻¹⁶。基线250,000行排名与旧结果逐字节相同，55,202个历史文件保护检查为unchanged。
+[独立valid审计](../../../artifacts/artificial/f_region_area_analysis_20261120T160516+0800/valid_audit.json)逐项核对29组保存排名、原始标签Top-10命中、AP@100、Coverage-nDCG@10及各分组，合计48,669个指标值，最大绝对误差4.44×10⁻¹⁶。正式流水线另完成全候选评分重放与全部K／双指标核验；独立区域公式／贪心抽查共21,460次，最大误差7.77×10⁻¹⁶。基线250,000行排名与旧结果逐字节相同，55,202个历史文件保护检查为unchanged。
 
 根完成标记绑定359个文件，SHA-256为`37742b9d426b22863217d9106be60823125d8b830d40e07e4d7cbf92016cba05`。29项valid已登记，原364项记录深度保持不变，服务器官方collect/check通过，共393项登记。后续test按以上冻结10项完成，没有依据test分数改变主选；结果见下节。
 
@@ -128,7 +128,7 @@ valid主选为`add_a0p4_b0p25`，展开后为**S＝0.30C＋0.45T＋0.25A**。Top
 
 正式test目录为`artificial/f_region_area_fusion_test_20261120T160426+0800/`，根manifest实际开始于2026-11-20 **16:04:47（+08:00）**，进程于**17:17:33.682488（+08:00）**成功退出，合计**72分46.68秒**，包含10组完整评价与正式核验。该耗时不是单对检索延迟。
 
-主方案仍为valid事先选中的`add_a0p4_b0p25`，区域对评分**S＝0.30C＋0.45T＋0.25A**；没有按test成绩另选参数。下表严格沿用冻结的valid顺序，所有行采用同一7199-query、每query7198候选协议；指标列单位为%。来源：[完整test汇总CSV](../../../artificial/f_region_area_fusion_test_20261120T160426+0800/comparison_test.csv)及[冻结valid选择](../../../artificial/f_region_area_fusion_test_20261120T160426+0800/frozen_selection.json)。
+主方案仍为valid事先选中的`add_a0p4_b0p25`，区域对评分**S＝0.30C＋0.45T＋0.25A**；没有按test成绩另选参数。下表严格沿用冻结的valid顺序，所有行采用同一7199-query、每query7198候选协议；指标列单位为%。来源：[完整test汇总CSV](../../../artifacts/artificial/f_region_area_fusion_test_20261120T160426+0800/comparison_test.csv)及[冻结valid选择](../../../artifacts/artificial/f_region_area_fusion_test_20261120T160426+0800/frozen_selection.json)。
 
 | valid排名 | 配置 | test Top-10命中／71990 | exact P@10 | exact mAP@100 | Coverage-nDCG@10 |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -157,11 +157,11 @@ valid主选为`add_a0p4_b0p25`，展开后为**S＝0.30C＋0.45T＋0.25A**。Top
 
 主方案的β＝0.25位于本次预设搜索的上界。结果只支持这29个配方中的valid选择，不能推断连续参数空间的全局最优，也不能推断面积权重越大越好。
 
-[最终独立审计](../../../artificial/f_region_area_analysis_20261120T160516+0800/test_audit.json)已通过，结合全部valid与10组test共核对280,657个指标值，最大绝对误差4.44×10⁻¹⁶。它从本轮保存的完整Top-500与原始标签重新核对P@10、AP@100、Coverage-nDCG@10及总体／分组／37类汇总，检查候选身份、自身排除、分数顺序、SHA同分排序和签名来源。旧基线与WBBS的逐query报告有哈希绑定并重聚合；该审计没有重新运行旧方法或CNN/J评分。
+[最终独立审计](../../../artifacts/artificial/f_region_area_analysis_20261120T160516+0800/test_audit.json)已通过，结合全部valid与10组test共核对280,657个指标值，最大绝对误差4.44×10⁻¹⁶。它从本轮保存的完整Top-500与原始标签重新核对P@10、AP@100、Coverage-nDCG@10及总体／分组／37类汇总，检查候选身份、自身排除、分数顺序、SHA同分排序和签名来源。旧基线与WBBS的逐query报告有哈希绑定并重聚合；该审计没有重新运行旧方法或CNN/J评分。
 
 主方案在单标签与混合标签两组的P@10均高于旧基线及WBBS，但各类收益不一致。37个完整组合类别中，相对旧基线为24类提高、1类持平、12类降低；相对WBBS为21类提高、16类降低。三标签组相对旧基线低0.0958个百分点，四标签组相对WBBS低5.6875个百分点；不能由总体提升推断所有混合复杂度均改善。
 
-[配对bootstrap产物](../../../artificial/f_region_area_analysis_20261120T160516+0800/bootstrap.json)采用2000次重抽、seed2026，在37个完整标签组合内有放回抽取query并保留各类原有数量；三种方法、三个指标共用同一组抽样。下表为“主方案减对照”的差值，单位均为百分点，区间为逐项95%百分位区间。
+[配对bootstrap产物](../../../artifacts/artificial/f_region_area_analysis_20261120T160516+0800/bootstrap.json)采用2000次重抽、seed2026，在37个完整标签组合内有放回抽取query并保留各类原有数量；三种方法、三个指标共用同一组抽样。下表为“主方案减对照”的差值，单位均为百分点，区间为逐项95%百分位区间。
 
 | 对照 | 指标 | 差值 | 逐项95%区间 |
 | --- | --- | ---: | --- |

@@ -18,4 +18,4 @@
 - [实验代码目录](experiments/README.md)：各入口和专属参数。
 - [协作规范](AGENTS.md)：时间型 run_id、历史保护与三端同步规则。
 
-服务器：`/data/wangkaiyan2024/wbm-region-retrieval/`。数据、模型和原始实验产物保持原位，不随 Git 发布。
+服务器：`/data/wangkaiyan2024/wbm-region-retrieval/`。实验产物统一从服务器的 `artifacts/` 查找。原 `artifacts/` 位于 `artifacts/artifacts/`，B1 位于 `artifacts/artificial/`，后期正式运行从 `artifacts/results/` 查找。完整映射见服务器 `artifacts/目录说明.md`。

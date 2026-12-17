@@ -14,7 +14,7 @@
 
 ## 运行与核验
 
-状态：六项正式test已于2026-11-20完成，实际开始19:36:42、结束19:56:20（Asia/Shanghai）。运行目录为`artificial/fgj_cross_test_20261120T193642+0800/`；[原始比较表](../../../artificial/fgj_cross_test_20261120T193642+0800/comparison.csv)与[逐指标排序](../../../artificial/fgj_cross_test_20261120T193642+0800/metric_orderings.csv)保留原始比例。
+状态：六项正式test已于2026-11-20完成，实际开始19:36:42、结束19:56:20（Asia/Shanghai）。运行目录为`artificial/fgj_cross_test_20261120T193642+0800/`；[原始比较表](../../../artifacts/artificial/fgj_cross_test_20261120T193642+0800/comparison.csv)与[逐指标排序](../../../artifacts/artificial/fgj_cross_test_20261120T193642+0800/metric_orderings.csv)保留原始比例。
 
 Coverage-nDCG@10的描述性次序为J（75.9569%）＞0.5F+0.5J（75.7287%）＞0.5G+0.5J（75.6399%）＞WBBS（74.8829%）＞F（71.1717%）＞G（60.5532%）。两个等权融合均未超过单独J；但FullCoverageHit@10以F最高（68.6206%，J为62.8004%），所以该次序不是全部指标的统一排序。完整六指标、七个K及分组解释见[消融实验](../../../doc/消融实验.md)。
 

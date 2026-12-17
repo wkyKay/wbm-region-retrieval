@@ -99,7 +99,7 @@ test固定评价四个a=0.4对照，再加最佳区域WBBS配置，去重后为4
 
 根状态记录16:27:24完成，与实际开始相差1小时51分08秒；目录14:35:45不是manifest开始时间。48个worker对两点集合计813,247,806个test上三角区域配对作精确计数，耗时71分17.82秒；16个worker为六个配方生成完整普通分数，耗时161.1284秒。这些是共享多点集／多配方成本，不是单方法单query延迟。原J普通／跨组合各7,199个query的历史Top-500身份、顺序与分数完全相同；全量新排名／指标独立核验通过，区域公式另作37×20候选的抽查，不称为全配对独立公式重算。81项测试两地通过，56,506个历史文件保护检查不变。
 
-独立分析实际16:28:02–16:28:59，产物为`artificial/f_region_wbbs_analysis_20261121T162802+0800/`，7个内容文件及完成标记已封存。来源SHA、固定比较及统计范围见[分析manifest](../../../artificial/f_region_wbbs_analysis_20261121T162802+0800/analysis_manifest.json)。[分析脚本](../../../scripts/analyze_f_region_wbbs.py)位于冻结实验包之外，与产物中`analysis_script.py`逐字节一致；完整产物位于服务器时可在仓库根复现到一个新的独立目录：
+独立分析实际16:28:02–16:28:59，产物为`artificial/f_region_wbbs_analysis_20261121T162802+0800/`，7个内容文件及完成标记已封存。来源SHA、固定比较及统计范围见[分析manifest](../../../artifacts/artificial/f_region_wbbs_analysis_20261121T162802+0800/analysis_manifest.json)。[分析脚本](../../../scripts/analyze_f_region_wbbs.py)位于冻结实验包之外，与产物中`analysis_script.py`逐字节一致；完整产物位于服务器时可在仓库根复现到一个新的独立目录：
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
